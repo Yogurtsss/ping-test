@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Latency Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Server <span class="highlight">Latency</span> Monitor</h1>
+            <p class="subtitle">Real-time connection stats to Binance API</p>
+        </header>
+
+        <main>
+            <div class="glass-card main-stat">
+                <div class="status-indicator" id="status-indicator"></div>
+                <h2>Current Latency</h2>
+                <div class="ping-display">
+                    <span id="ping-value">--</span>
+                    <span class="unit">ms</span>
+                </div>
+            </div>
+
+            <div class="glass-card chart-container">
+                <canvas id="latencyChart"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
